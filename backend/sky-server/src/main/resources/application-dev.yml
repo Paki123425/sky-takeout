@@ -1,0 +1,22 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: root
+  alioss:
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    access-key-id: YOUR_OSS_ACCESS_KEY_ID
+    access-key-secret: YOUR_OSS_ACCESS_KEY_SECRET
+    bucket-name: your-bucket-name
+  redis:
+    host: localhost
+    port: 6379
+    password: your_redis_password
+    database: 10
+  wechat:
+    appid: YOUR_WECHAT_APPID
+    secret: YOUR_WECHAT_SECRET
+# AI API Key 通过环境变量 SKY_AI_API_KEY 注入，不写入配置文件

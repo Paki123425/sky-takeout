@@ -20,7 +20,11 @@
             <!-- <i v-if="theOnlyOneChild.meta.title==='工作台'" class="iconfont icon img-icon-sel" /> -->
             <!-- <svg-icon v-if="theOnlyOneChild.meta.title==='工作台'" name="dashboard" width="20" height="20"></svg-icon> -->
             <i
-              v-if="theOnlyOneChild.meta.icon"
+              v-if="theOnlyOneChild.meta.icon && isElIcon(theOnlyOneChild.meta.icon)"
+              :class="theOnlyOneChild.meta.icon"
+            />
+            <i
+              v-else-if="theOnlyOneChild.meta.icon"
               class="iconfont"
               :class="theOnlyOneChild.meta.icon"
             />
@@ -33,7 +37,11 @@
       <el-submenu v-else :index="resolvePath(item.path)" popper-append-to-body>
         <template slot="title">
           <i
-            v-if="item.meta && item.meta.icon"
+            v-if="item.meta && item.meta.icon && isElIcon(item.meta.icon)"
+            :class="item.meta.icon"
+          />
+          <i
+            v-else-if="item.meta && item.meta.icon"
             class="iconfont"
             :class="item.meta.icon"
           />
@@ -108,6 +116,10 @@ export default class extends Vue {
     // If there is no children, return itself with path removed,
     // because this.basePath already conatins item's path information
     return { ...this.item, path: '' }
+  }
+
+  private isElIcon(name: string) {
+    return name.startsWith('el-icon-')
   }
 
   private resolvePath(routePath: string) {

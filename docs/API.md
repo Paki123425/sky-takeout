@@ -377,6 +377,73 @@ token: {token}
 
 ---
 
+### 11. 智能聊天助手 (AI Chat)
+
+> 基于阿里云百炼大模型，提供 SSE 流式响应的智能问答能力。管理端和用户端各自独立。
+
+#### 11.1 管理端 - 流式对话（SSE）
+- **接口**：`GET /admin/chat/stream`
+- **说明**：向 AI 发送消息，返回 SSE 流式响应（打字机效果）
+- **认证**：需携带 Token（支持 URL 参数 `?token=xxx`，适配 EventSource）
+- **参数**：
+  - `message`：用户输入的消息
+- **响应格式**（SSE 事件流）：
+```
+data: 你好
+data: ！今天
+data: 想吃什么
+data: 呢？
+...
+```
+- **前端示例**：
+```javascript
+const eventSource = new EventSource(
+  `/api/chat/stream?message=${encodeURIComponent(msg)}&token=${token}`
+);
+eventSource.onmessage = (e) => {
+  if (e.data.startsWith('[ERROR]')) {
+    // 处理错误
+  } else {
+    // 逐字追加显示
+    displayText += e.data;
+  }
+};
+eventSource.onerror = () => eventSource.close();
+```
+
+#### 11.2 管理端 - 历史消息
+- **接口**：`GET /admin/chat/history`
+- **说明**：查询当前员工最近 10 条对话记录
+- **响应**：
+```json
+{
+  "code": 1,
+  "data": [
+    { "id": 1, "role": "user", "content": "今天订单量多少？", "createTime": "2026-06-01 10:00:00" },
+    { "id": 2, "role": "assistant", "content": "今日订单共...", "createTime": "2026-06-01 10:00:05" }
+  ]
+}
+```
+
+#### 11.3 用户端 - 流式对话
+- **接口**：`GET /user/chat/stream`
+- **说明**：C 端用户通过微信小程序发起 AI 对话
+- **认证**：需携带 `authentication` 请求头（也支持 URL 参数）
+- **参数**：`message`（UTF-8 编码）
+- **响应**：同 11.1
+
+#### 11.4 用户端 - 历史消息
+- **接口**：`GET /user/chat/history`
+- **说明**：查询当前用户最近 10 条对话记录
+- **响应**：同 11.2
+
+#### AI 能力说明
+- **菜品推荐**：根据口味偏好、预算、场景推荐菜品/套餐
+- **菜品问答**：食材、口味、热量等咨询
+- **运营问答**（管理端）：今日营业额、订单数、热销排行等
+
+---
+
 ## 📊 订单状态说明
 
 | 状态码 | 说明 |

@@ -5,7 +5,7 @@
 - **数据库名**：sky_take_out
 - **字符集**：utf8mb4
 - **排序规则**：utf8mb4_unicode_ci
-- **表数量**：11 张
+- **表数量**：12 张
 
 ---
 
@@ -237,6 +237,30 @@
 
 ---
 
+### 12. ai_chat_message（AI 聊天消息表）
+
+存储 AI 智能助手对话记录
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | bigint | 主键 |
+| user_id | bigint | C端用户ID（与 employee_id 互斥） |
+| employee_id | bigint | 管理员ID（与 user_id 互斥） |
+| role | varchar(16) | 角色（user / assistant） |
+| content | text | 消息内容 |
+| create_time | datetime | 创建时间（默认 CURRENT_TIMESTAMP） |
+
+**索引**：
+- `idx_user_id`：加速按用户查询历史
+- `idx_employee_id`：加速按员工查询历史
+
+**用途**：
+- C 端用户通过微信小程序与 AI 助手对话
+- 管理端员工通过后台与 AI 助手对话
+- 每次对话保留最近 10 条上下文供大模型理解
+
+---
+
 ## 🔗 表关系图
 
 ```
@@ -256,6 +280,10 @@ orders (订单) ←→ order_detail (订单明细)
 address_book (地址)
     ↓ 添加
 shopping_cart (购物车)
+
+user / employee
+    ↓ 对话
+ai_chat_message (AI 聊天记录)
 ```
 
 ---

@@ -377,6 +377,27 @@ LOCK TABLES `user` WRITE;
 INSERT INTO `user` VALUES (4,'oK_Gu7bEmhuMxFTK6XhVT6WuQKII',NULL,NULL,NULL,NULL,NULL,'2026-03-16 20:32:44');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Table structure for table `ai_chat_message`
+--
+
+DROP TABLE IF EXISTS `ai_chat_message`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ai_chat_message` (
+  `id`          bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `user_id`     bigint DEFAULT NULL COMMENT 'C端用户ID',
+  `employee_id` bigint DEFAULT NULL COMMENT '管理员ID',
+  `role`        varchar(16) NOT NULL COMMENT 'user | assistant',
+  `content`     text NOT NULL COMMENT '消息内容',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_employee_id` (`employee_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI聊天消息记录';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

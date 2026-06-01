@@ -245,6 +245,8 @@ if [ -n "$PID" ]; then
 fi
 
 # 启动应用
+export SKY_AI_API_KEY=${SKY_AI_API_KEY:-"your-bailian-api-key"}
+
 nohup java -jar \
   -Xms512m \
   -Xmx1024m \
@@ -337,6 +339,7 @@ After=syslog.target network.target
 Type=simple
 User=root
 WorkingDirectory=/opt/sky-take-out
+Environment="SKY_AI_API_KEY=your-bailian-api-key"
 ExecStart=/usr/bin/java -jar -Xms512m -Xmx1024m -Dspring.profiles.active=prod sky-server-1.0-SNAPSHOT.jar
 ExecStop=/bin/kill -15 $MAINPID
 Restart=always

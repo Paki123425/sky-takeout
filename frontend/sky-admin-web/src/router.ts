@@ -126,6 +126,14 @@ const router = new Router({
           }
         },
         {
+          path: "chat",
+          component: () => import("@/views/chat/index.vue"),
+          meta: {
+            title: "AI助手",
+            icon: "el-icon-chat-dot-round"
+          }
+        },
+        {
           path: "inform",
           component: () => import("@/views/inform/index.vue"),
           meta: {

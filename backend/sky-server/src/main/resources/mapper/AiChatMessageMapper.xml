@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.AiChatMessageMapper">
+
+    <insert id="insert" parameterType="com.sky.entity.AiChatMessage">
+        insert into ai_chat_message (user_id, employee_id, role, content, create_time)
+        values (#{userId}, #{employeeId}, #{role}, #{content}, #{createTime})
+    </insert>
+
+    <select id="selectByUserId" resultType="com.sky.entity.AiChatMessage">
+        select * from ai_chat_message
+        where user_id = #{userId}
+        order by create_time desc
+        limit #{limit}
+    </select>
+
+    <select id="selectByEmployeeId" resultType="com.sky.entity.AiChatMessage">
+        select * from ai_chat_message
+        where employee_id = #{employeeId}
+        order by create_time desc
+        limit #{limit}
+    </select>
+</mapper>
